@@ -69,10 +69,12 @@ def call(Map config = [:]) {
 
             stage('Deploy') {
                 steps {
+                    def containerName = imageName.replaceAll("/", "-")
+
                     sh """
-                        docker stop ${imageName} || true
-                        docker rm ${imageName} || true
-                        docker run -d -p ${port}:${port} --name ${imageName} ${imageName}:${imageTag}
+                        docker stop ${containerName} || true
+                        docker rm ${containerName} || true
+                        docker run -d -p ${port}:${port} --name ${containerName} ${imageName}:${imageTag}
                     """
                 }
             }
