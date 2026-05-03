@@ -1,4 +1,4 @@
-# 🚀 Jenkins Spring Petclinic CI/CD Pipeline (Shared Library Based)
+#  Jenkins Spring Petclinic CI/CD Pipeline (Shared Library Based)
 
 This project demonstrates a **production-style CI/CD pipeline** using **Jenkins Shared Library** to automate the full lifecycle of **Spring Boot microservices deployment**, including build, test, Docker image creation, publishing, and deployment.
 
@@ -6,7 +6,7 @@ It is designed to showcase **DevOps best practices**, **pipeline reusability**, 
 
 ---
 
-# 🧱 Architecture Overview
+#  Architecture Overview
 
 ![Project Architecture](ProjectArchitecture.png)
 
@@ -21,13 +21,13 @@ The system follows a modular CI/CD architecture built around **Jenkins Shared Li
 
 ---
 
-## 🔄 High-Level Flow
+##  High-Level Flow
 
 Developer Push → Jenkins Pipeline → Shared Library → Build/Test → Docker Image → DockerHub → Deployment
 
 ---
 
-# 📦 Repository Structure
+#  Repository Structure
 
 service-a/
 service-b/
@@ -41,7 +41,7 @@ Each service contains:
 
 ---
 
-# 🧠 Shared Library
+#  Shared Library
 
 jenkins-shared-library/
 └── vars/
@@ -59,7 +59,7 @@ Responsibilities:
 
 ---
 
-# 🚀 Pipeline Flow
+#  Pipeline Flow
 
 1. Clone repo
 2. Change config (port)
@@ -72,7 +72,7 @@ Responsibilities:
 
 ---
 
-# ⚙️ Jenkins Requirements
+#  Jenkins Requirements
 
 - JDK 17
 - Maven
@@ -81,7 +81,7 @@ Responsibilities:
 
 ---
 
-# 🌐 Ports
+#  Ports
 
 - service-a → 8081
 - service-b → 8082
@@ -89,7 +89,7 @@ Responsibilities:
 
 ---
 
-# 🐳 Dockerfile
+#  Dockerfile
 
 FROM eclipse-temurin:17-jdk-alpine
 
@@ -101,13 +101,13 @@ ENTRYPOINT ["java", "-jar", "app.jar", "--server.port=8081"]
 
 ---
 
-# 🐳 Images pushed in Dockerhub
+#  Images pushed in Dockerhub
 
 ![ Images in Dockerhub ](DockerHub.png)
 
 ---
 
-# 🧠 Key Idea
+#  Key Idea
 
 Shared Library = pipeline logic  
 Service repo = application code  
