@@ -8,6 +8,8 @@ It is designed to showcase **DevOps best practices**, **pipeline reusability**, 
 
 # 🧱 Architecture Overview
 
+![Project Architecture](ProjectArchitecture.png)
+
 The system follows a modular CI/CD architecture built around **Jenkins Shared Library** to avoid duplicating pipeline logic across services.
 
 ## 🔹 Core Components
@@ -32,6 +34,7 @@ service-b/
 service-c/
 
 Each service contains:
+
 - Spring Boot application
 - Dockerfile
 - Jenkinsfile
@@ -42,9 +45,10 @@ Each service contains:
 
 jenkins-shared-library/
 └── vars/
-    └── springBootTemplate.groovy
+└── springBootTemplate.groovy
 
 Responsibilities:
+
 - Clone repository
 - Build application
 - Run tests
@@ -57,31 +61,31 @@ Responsibilities:
 
 # 🚀 Pipeline Flow
 
-1. Clone repo  
-2. Change config (port)  
-3. Compile  
-4. Test  
-5. Package  
-6. Docker build  
-7. Docker push  
-8. Deploy  
+1. Clone repo
+2. Change config (port)
+3. Compile
+4. Test
+5. Package
+6. Docker build
+7. Docker push
+8. Deploy
 
 ---
 
 # ⚙️ Jenkins Requirements
 
-- JDK 17  
-- Maven  
-- Docker  
+- JDK 17
+- Maven
+- Docker
 - DockerHub credentials (dockerhub-creds)
 
 ---
 
 # 🌐 Ports
 
-- service-a → 8081  
-- service-b → 8082  
-- service-c → 8083  
+- service-a → 8081
+- service-b → 8082
+- service-c → 8083
 
 ---
 
@@ -91,9 +95,15 @@ FROM eclipse-temurin:17-jdk-alpine
 
 WORKDIR /app
 
-COPY target/*.jar app.jar
+COPY target/\*.jar app.jar
 
 ENTRYPOINT ["java", "-jar", "app.jar", "--server.port=8081"]
+
+---
+
+# 🐳 Images pushed in Dockerhub
+
+![ Images in Dockerhub ](DockerHub.png)
 
 ---
 
@@ -101,10 +111,6 @@ ENTRYPOINT ["java", "-jar", "app.jar", "--server.port=8081"]
 
 Shared Library = pipeline logic  
 Service repo = application code  
-Jenkinsfile = connector  
+Jenkinsfile = connector
 
 ---
-
-# 👨‍💻 Author
-
-Adham Khaled
